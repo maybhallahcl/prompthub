@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CI CD Input",
+  "type": "object",
+  "required": ["application", "source_control", "deployment_target"],
+  "properties": {
+    "application": {"type": "string"},
+    "source_control": {"type": "string"},
+    "deployment_target": {"type": "string"},
+    "security_requirements": {"type": "array", "items": {"type": "string"}},
+    "rollback_objective": {"type": "string"}
+  },
+  "additionalProperties": false
+}

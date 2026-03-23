@@ -1,0 +1,122 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #111827;
+  background: #f3f4f6;
+}
+body {
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.app-shell {
+  padding: 24px;
+}
+.hero, .stats-grid, .content-grid {
+  margin-bottom: 20px;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+}
+.toolbar {
+  display: flex;
+  gap: 12px;
+}
+input, select, button {
+  font: inherit;
+}
+input, select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  min-width: 180px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 16px;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+.stat-label {
+  color: #6b7280;
+}
+.list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.prompt-item {
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+}
+.prompt-item.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.prompt-name {
+  font-weight: 700;
+}
+.prompt-meta, .prompt-desc {
+  color: #6b7280;
+  margin-top: 4px;
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.badge.subtle {
+  background: #f3f4f6;
+  color: #374151;
+}
+.code-block {
+  white-space: pre-wrap;
+  background: #111827;
+  color: #f9fafb;
+  padding: 16px;
+  border-radius: 14px;
+  overflow: auto;
+}
+.schema-grid {
+  display: grid;
+  gap: 10px;
+}
+@media (max-width: 960px) {
+  .stats-grid, .content-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

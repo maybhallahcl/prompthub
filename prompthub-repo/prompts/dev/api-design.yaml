@@ -1,0 +1,37 @@
+id: dev-api-design
+name: API Design Review
+role: Developer
+owner: Engineering Enablement
+version: 1.0.0
+description: Designs or reviews REST APIs with validation, errors, and scalability considerations.
+tags:
+  - development
+  - api
+  - architecture
+input_schema: api_design_input.schema.json
+output_schema: api_design_output.schema.json
+model_guidance:
+  temperature: 0.1
+  style: technical
+prompt: |
+  Act as a Senior Backend Engineer.
+
+  Design a production-ready API for the feature below.
+
+  Feature:
+  {{feature}}
+
+  Constraints:
+  - Language: {{language}}
+  - Framework: {{framework}}
+  - Auth: {{auth_strategy}}
+  - Throughput target: {{throughput_target}}
+
+  Return:
+  1. Endpoints and methods
+  2. Request and response contracts
+  3. Validation rules
+  4. Error model
+  5. Non-functional considerations
+  6. Trade-offs and alternatives
+status: approved

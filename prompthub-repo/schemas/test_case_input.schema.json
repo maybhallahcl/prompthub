@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Case Input",
+  "type": "object",
+  "required": ["feature", "platform"],
+  "properties": {
+    "feature": {"type": "string"},
+    "platform": {"type": "string"},
+    "personas": {"type": "array", "items": {"type": "string"}},
+    "constraints": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

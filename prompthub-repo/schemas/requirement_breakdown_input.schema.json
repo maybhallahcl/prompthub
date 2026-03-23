@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement_breakdown_input.schema.json",
+  "title": "Requirement Breakdown Input",
+  "type": "object",
+  "required": ["requirement", "product_name", "domain"],
+  "properties": {
+    "requirement": {"type": "string", "minLength": 10},
+    "product_name": {"type": "string"},
+    "domain": {"type": "string"},
+    "stakeholders": {
+      "type": "array",
+      "items": {"type": "string"},
+      "default": []
+    },
+    "constraints": {
+      "type": "array",
+      "items": {"type": "string"},
+      "default": []
+    }
+  },
+  "additionalProperties": false
+}

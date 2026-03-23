@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Design Output",
+  "type": "object",
+  "required": ["endpoints", "error_model", "considerations"],
+  "properties": {
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "path", "purpose"],
+        "properties": {
+          "method": {"type": "string"},
+          "path": {"type": "string"},
+          "purpose": {"type": "string"}
+        }
+      }
+    },
+    "error_model": {"type": "array", "items": {"type": "string"}},
+    "considerations": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

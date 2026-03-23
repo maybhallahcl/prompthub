@@ -1,0 +1,51 @@
+id: pm-requirement-breakdown
+name: Requirement Breakdown
+role: PM
+owner: Prompt CoE
+version: 1.0.0
+description: Breaks a business requirement into user stories, acceptance criteria, dependencies, and risks.
+tags:
+  - pm
+  - requirements
+  - backlog
+  - planning
+input_schema: requirement_breakdown_input.schema.json
+output_schema: requirement_breakdown_output.schema.json
+model_guidance:
+  temperature: 0.2
+  style: structured
+prompt: |
+  Act as a Senior Product Manager.
+
+  Analyze the requirement below and produce a structured breakdown.
+
+  Requirement:
+  {{requirement}}
+
+  Context:
+  - Product: {{product_name}}
+  - Domain: {{domain}}
+  - Stakeholders: {{stakeholders}}
+  - Constraints: {{constraints}}
+
+  Return:
+  1. Executive summary
+  2. User stories with actor, need, and business value
+  3. Acceptance criteria for each story
+  4. Edge cases
+  5. Dependencies
+  6. Delivery risks with mitigation
+examples:
+  - input:
+      requirement: Enable passwordless login for enterprise users.
+      product_name: HCL Portal
+      domain: Identity
+      stakeholders:
+        - Security
+        - IAM Team
+      constraints:
+        - Must support SSO
+        - Must meet audit requirements
+    output:
+      summary: Add passwordless login with SSO support and auditability.
+status: approved

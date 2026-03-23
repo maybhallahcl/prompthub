@@ -1,0 +1,10 @@
+{
+  "promptId": "pm-requirement-breakdown",
+  "payload": {
+    "requirement": "Enable passwordless login for enterprise users with SSO and audit logging.",
+    "product_name": "HCL Portal",
+    "domain": "Identity",
+    "stakeholders": ["Security", "IAM Team", "Platform Engineering"],
+    "constraints": ["Must support SAML", "Must meet audit retention requirements"]
+  }
+}

@@ -1,0 +1,37 @@
+id: qa-test-case-generation
+name: Test Case Generation
+role: QA
+owner: QA CoE
+version: 1.0.0
+description: Generates structured functional and edge-case test scenarios.
+tags:
+  - qa
+  - testing
+  - validation
+input_schema: test_case_input.schema.json
+output_schema: test_case_output.schema.json
+model_guidance:
+  temperature: 0.2
+  style: structured
+prompt: |
+  Act as a QA Engineer.
+
+  Create comprehensive test cases for the feature below.
+
+  Feature:
+  {{feature}}
+
+  Context:
+  - Platform: {{platform}}
+  - User personas: {{personas}}
+  - Constraints: {{constraints}}
+
+  Return a table-like structure with:
+  - Test ID
+  - Scenario
+  - Preconditions
+  - Steps
+  - Expected result
+  - Priority
+  - Type (positive, negative, edge)
+status: approved

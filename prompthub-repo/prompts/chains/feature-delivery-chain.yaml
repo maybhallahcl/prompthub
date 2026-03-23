@@ -1,0 +1,45 @@
+id: chain-feature-delivery
+name: Feature Delivery Chain
+role: Workflow
+owner: Prompt CoE
+version: 1.0.0
+description: Reusable workflow chaining PM, Dev, QA, and DevOps prompts for end-to-end feature delivery.
+tags:
+  - workflow
+  - sdlc
+  - chain
+steps:
+  - step_id: 1
+    name: Breakdown requirement
+    prompt_ref: pm-requirement-breakdown
+    produces:
+      - user_stories
+      - acceptance_criteria
+      - risks
+  - step_id: 2
+    name: Design API
+    prompt_ref: dev-api-design
+    consumes:
+      - user_stories
+      - acceptance_criteria
+    produces:
+      - api_contract
+      - architecture_notes
+  - step_id: 3
+    name: Generate test cases
+    prompt_ref: qa-test-case-generation
+    consumes:
+      - acceptance_criteria
+      - api_contract
+    produces:
+      - test_suite
+  - step_id: 4
+    name: Design deployment pipeline
+    prompt_ref: devops-cicd-pipeline
+    consumes:
+      - architecture_notes
+      - test_suite
+    produces:
+      - deployment_plan
+      - rollback_plan
+status: approved

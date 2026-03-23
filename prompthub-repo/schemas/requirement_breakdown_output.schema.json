@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement_breakdown_output.schema.json",
+  "title": "Requirement Breakdown Output",
+  "type": "object",
+  "required": ["summary", "user_stories", "dependencies", "risks"],
+  "properties": {
+    "summary": {"type": "string"},
+    "user_stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "actor", "need", "value", "acceptance_criteria"],
+        "properties": {
+          "title": {"type": "string"},
+          "actor": {"type": "string"},
+          "need": {"type": "string"},
+          "value": {"type": "string"},
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "risk", "mitigation"],
+        "properties": {
+          "category": {"type": "string"},
+          "risk": {"type": "string"},
+          "mitigation": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

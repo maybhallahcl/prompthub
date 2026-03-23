@@ -1,0 +1,37 @@
+id: devops-cicd-pipeline
+name: CI CD Pipeline Design
+role: DevOps
+owner: Platform Engineering
+version: 1.0.0
+description: Creates a CI CD pipeline design with quality gates, rollback, and deployment strategies.
+tags:
+  - devops
+  - cicd
+  - delivery
+input_schema: cicd_input.schema.json
+output_schema: cicd_output.schema.json
+model_guidance:
+  temperature: 0.1
+  style: operational
+prompt: |
+  Act as a DevOps Architect.
+
+  Design a CI CD pipeline for the application below.
+
+  Application:
+  {{application}}
+
+  Constraints:
+  - Source control: {{source_control}}
+  - Deployment target: {{deployment_target}}
+  - Security requirements: {{security_requirements}}
+  - Rollback objective: {{rollback_objective}}
+
+  Return:
+  1. Pipeline stages
+  2. Required checks and approvals
+  3. Artifact strategy
+  4. Deployment strategy
+  5. Rollback plan
+  6. Observability hooks
+status: approved

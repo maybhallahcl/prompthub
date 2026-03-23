@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "API Design Input",
+  "type": "object",
+  "required": ["feature", "language", "framework", "auth_strategy"],
+  "properties": {
+    "feature": {"type": "string"},
+    "language": {"type": "string"},
+    "framework": {"type": "string"},
+    "auth_strategy": {"type": "string"},
+    "throughput_target": {"type": "string"}
+  },
+  "additionalProperties": false
+}

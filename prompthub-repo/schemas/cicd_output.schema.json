@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CI CD Output",
+  "type": "object",
+  "required": ["stages", "deployment_strategy", "rollback_plan"],
+  "properties": {
+    "stages": {"type": "array", "items": {"type": "string"}},
+    "deployment_strategy": {"type": "string"},
+    "rollback_plan": {"type": "string"},
+    "observability_hooks": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}
